@@ -1,0 +1,1099 @@
+/* ====================================
+   1. VARIABLES Y RESET BÁSICO
+   ==================================== */
+:root {
+    /* Colores Principales */
+    --color-primary: #3498db;      /* Azul Brillante (Accent/CTA) - Confianza, Tecnología */
+    --color-dark: #2c3e50;         /* Azul Oscuro / Profesional - Acero, Base */
+    --color-metal: #95a5a6;        /* Gris Metálico - Detalles y Fondo */
+    --color-light: #ecf0f1;        /* Blanco Suave / Fondo Claro */
+    --color-white: #ffffff;        /* Blanco Puro */
+    
+    --font-primary: 'Roboto', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: #fff;
+    overflow-x: hidden; /* Evita el scroll horizontal */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ====================================
+   2. HEADER y NAVEGACIÓN (RESPONSIVE)
+   ==================================== */
+.header {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(143, 73, 73, 0.2);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+/* --- Versión PC (Escritorio) --- */
+.nav-pc a {
+    color: var(--color-light);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.nav-pc a:hover {
+    color: var(--color-accent);
+}
+
+/* Botón "Contacto" en la navegación de escritorio */
+.cta-nav {
+    /* Estado Normal: Azul Vibrante con Borde, Texto Oscuro */
+    background-color: var(--color-primary); /* Azul Vibrante */
+    color: var(--color-dark); /* Texto Azul Oscuro para contraste */
+    
+    padding: 8px 15px;
+    border: 2px solid var(--color-primary); /* Borde para el efecto de botón */
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.cta-nav:hover {
+    /* Estado Hover: Invertimos los colores a Azul Oscuro y Texto Blanco */
+    background-color: var(--color-dark); /* Fondo Azul Oscuro */
+    color: var(--color-white); /* Texto Blanco */
+    border-color: var(--color-dark);
+}
+
+/* --- Versión Móvil (Hamburguesa) --- */
+.hamburger-menu {
+    display: none; /* Oculto por defecto */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+}
+
+.hamburger-menu .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px 0;
+    background-color: var(--color-light);
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* Menú Overlay (Móvil) */
+.nav-mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(44, 62, 80, 0.98); /* Oscuro semi-transparente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-speed) ease-in-out;
+    z-index: 999;
+}
+
+.nav-mobile-overlay.is-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-mobile-overlay a {
+    color: var(--color-light);
+    text-decoration: none;
+    font-size: 2em;
+    padding: 15px 0;
+    transition: color 0.2s;
+}
+
+.nav-mobile-overlay a:hover {
+    color: var(--color-accent);
+}
+
+/* ====================================
+   3. SECCIONES GENERALES Y TIPOGRAFÍA
+   ==================================== */
+section {
+    padding: 60px 0;
+    overflow: hidden; /* Para las animaciones de revelado */
+}
+
+h1, h2, h3 {
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 3.5em;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    color: var(--color-dark);
+}
+
+/* Botón principal CTA */
+.cta-button {
+    background-color: var(--color-primary); /* ¡Azul! */
+    color: var(--color-white); /* Color del texto cambiado a blanco para mejor contraste en el azul */
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.cta-button:hover {
+    background-color: var(--color-dark); /* Oscurece al hacer hover (Azul Oscuro) */
+    transform: translateY(-2px);
+}
+
+.secondary-cta {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    border: 2px solid var(--color-dark);
+}
+
+.secondary-cta:hover {
+    background-color: transparent;
+    color: var(--color-dark);
+}
+
+
+/* ====================================
+   4. SECCIÓN HERO (INDEX.HTML)
+   ==================================== */
+/* ====================================
+   SECCIÓN HERO PRINCIPAL (index.html)
+   ==================================== */
+.hero-section {
+    /* 1. Altura y Posición */
+    height: 70vh; /* Ocupa el 70% de la altura de la ventana */
+    min-height: 450px;
+    position: relative;
+    display: flex;
+    align-items: center; /* Centra el contenido verticalmente */
+    justify-content: center; /* Centra el contenido horizontalmente */
+    text-align: center;
+    overflow: hidden;
+
+    /* 2. IMAGEN DE FONDO */
+    background-image: url('../hero_bg.png'); /* ¡Ruta de tu imagen! */
+    background-size: cover; /* Asegura que la imagen cubra toda la sección */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Capa Oscura (Overlay) para Contraste */
+.hero-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Utilizamos un color oscuro semi-transparente para que el texto blanco destaque */
+    background-color: rgba(44, 62, 80, 0.75); /* var(--color-dark) con 75% de opacidad */
+    z-index: 1;
+}
+
+/* Contenido del Hero (Asegura que el texto esté por encima de la capa oscura) */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Mayor que el overlay (z-index: 1) */
+    color: var(--color-white); /* Texto siempre blanco para contraste */
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+}
+
+/* Media Query para dispositivos móviles */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 60vh;
+    }
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+    .hero-content p {
+        font-size: 1.1em;
+    }
+}
+
+/* ====================================
+   5. SECCIÓN VENTAJA (INDEX.HTML)
+   ==================================== */
+.ventajas-section {
+    background-color: var(--color-light);
+    padding: 80px 20px;
+}
+
+.ventajas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.ventaja-item {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.ventaja-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ventaja-item i {
+    font-size: 3em;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+/* ====================================
+   6. SECCIÓN PROYECTOS PREVIEW (INDEX.HTML)
+   ==================================== */
+.projects-preview {
+    padding-bottom: 80px;
+}
+
+.project-cards-row {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+/* Estilos de la tarjeta de proyecto (se mantienen modernos) */
+.project-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: scale(1.03);
+}
+
+/* Ajuste de la imagen dentro de la tarjeta para que cubra bien */
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen cubra todo sin distorsionarse */
+    transition: transform 0.4s ease-out;
+}
+
+.project-card:hover .card-overlay {
+    transform: translateY(0); /* Muestra el overlay al hacer hover */
+}
+
+.project-card:hover img {
+    transform: scale(1.05); /* Zoom sutil en la imagen */
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+    color: var(--color-white);
+    transform: translateY(100%); /* Inicialmente oculto */
+    transition: transform 0.4s ease-out;
+}
+
+.card-overlay h4 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.card-overlay p {
+    margin-top: 5px;
+    color: var(--color-accent);
+}
+
+/* Media Query para móvil (Asegura que siga siendo una columna en pantallas pequeñas) */
+@media (max-width: 900px) {
+    .proyectos-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        grid-auto-rows: 250px; 
+        gap: 20px;
+    }
+    }
+
+/* ====================================
+   7. SECCIÓN SOBRE NOSOTROS
+   ==================================== */
+.page-hero-small {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.mision-vision {
+    display: flex;
+    gap: 50px;
+    padding-top: 80px;
+}
+
+.mision-card, .vision-card {
+    flex: 1;
+    padding: 30px;
+    border-left: 5px solid var(--color-accent);
+    background-color: var(--color-light);
+}
+
+.mision-card h2, .vision-card h2 {
+    text-align: left;
+    color: var(--color-dark);
+}
+
+.valores-empresa {
+    background-color: #f7f9fa;
+    padding: 80px 20px;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.valor-item i {
+    font-size: 3.5em;
+    color: var(--color-metal);
+    margin-bottom: 15px;
+    transition: color var(--transition-speed);
+}
+
+.valor-item:hover i {
+    color: var(--color-accent);
+}
+
+/* ====================================
+   8. SECCIÓN CONTACTO
+   ==================================== */
+.contact-section {
+    padding-top: 80px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr; /* Formulario más grande que info */
+    gap: 50px;
+}
+
+.form-col input, .form-col textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-metal);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.form-col textarea {
+    resize: vertical;
+}
+
+.info-col {
+    background-color: var(--color-light);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.contact-detail i {
+    font-size: 1.5em;
+    color: var(--color-accent);
+    margin-right: 15px;
+}
+
+.map-placeholder {
+    height: 200px;
+    background-color: var(--color-metal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-dark);
+    margin-top: 20px;
+    border-radius: 4px;
+}
+
+/* ====================================
+   9. FOOTER
+   ==================================== */
+.footer {
+    background-color: var(--color-dark);
+    color: var(--color-metal);
+    padding: 40px 20px 20px;
+    font-size: 0.9em;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col {
+    width: 30%;
+}
+
+.footer-col h4 {
+    color: var(--color-light);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.social-links a {
+    color: var(--color-metal);
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--color-accent);
+}
+
+.footer a {
+    color: var(--color-metal);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* ====================================
+   10. WHATSAPP FLOTANTE
+   ==================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    line-height: 60px;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* ====================================
+   11. ANIMACIONES DINÁMICAS (JS-Triggered)
+   ==================================== */
+/* Animación base (oculto por defecto) */
+.animate-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Clase añadida por JS cuando es visible */
+.animate-reveal.animate-reveal { /* doble clase para asegurar prevalencia */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animaciones específicas para el Hero */
+.animate-text-in {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 1s forwards ease-out;
+}
+
+.animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 1s forwards ease-out;
+}
+
+/* Clases para retrasar la aparición */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1.0s; }
+.delay-6 { animation-delay: 1.2s; }
+
+/* Keyframes */
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ====================================
+   12. MEDIA QUERIES (ADAPTACIÓN MÓVIL)
+   ==================================== */
+@media (max-width: 900px) {
+    .project-cards-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .project-card {
+        width: 80%;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-col {
+        width: 100%;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .mision-vision {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ocultar menú de PC y mostrar hamburguesa */
+    .nav-pc {
+        display: none;
+    }
+    .hamburger-menu {
+        display: block;
+    }
+    /* Estilos de Tipografía */
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+    .hero-content p {
+        font-size: 1.2em;
+    }
+    h2 {
+        font-size: 2em;
+    }
+    /* Animación de Hamburguesa (para el ícono X) */
+    .hamburger-menu.is-active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-menu.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger-menu.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+
+/* ====================================
+   SECCIÓN DE PROYECTOS (ADICIONALES)
+   ==================================== */
+.project-filters {
+    text-align: center;
+    margin: 30px 0 50px;
+}
+
+.filter-btn {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    border: 1px solid var(--color-metal);
+    padding: 10px 20px;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--color-dark);
+    color: var(--color-accent);
+    border-color: var(--color-dark);
+}
+
+.proyectos-grid {
+    /* CAMBIO CLAVE: Cuadrícula uniforme de 3 columnas (en lugar de mampostería) */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Aumentamos el espacio para un look más limpio */
+    grid-auto-rows: 350px; /* Fija una altura uniforme para todas las tarjetas */
+}
+
+/* ELIMINACIÓN DE REGLAS DE TAMAÑO: Hacemos que todas las tarjetas sean iguales */
+.project-card,
+.project-card.large,
+.project-card.small {
+    /* Todas las tarjetas ocupan 1 columna y 1 fila */
+    grid-column: span 1; 
+    grid-row: span 1; 
+    height: 100%; /* Asegura que la tarjeta llene el espacio de la fila */
+}
+
+
+/* ====================================
+   SECCIÓN DE SERVICIOS
+   ==================================== */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background-color: var(--color-light);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--color-accent);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.service-card i {
+    font-size: 3em;
+    color: var(--color-primary); /* Esto debería ser un azul brillante, visible sobre el fondo blanco */
+    margin-bottom: 20px;
+}
+
+.service-cta {
+    display: inline-block;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 2px;
+}
+
+.service-cta:hover {
+    color: var(--color-dark);
+    border-color: var(--color-dark);
+}
+
+/* --- SECCIÓN DE PROCESO (TIMELINE/FLUJO) --- */
+.proceso-section {
+    background-color: #fff;
+    padding: 80px 20px;
+}
+
+.proceso-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 60px;
+    padding: 20px 0;
+}
+
+/* Línea horizontal (solo visible en PC) */
+.proceso-timeline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-metal);
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+.timeline-step {
+    width: 23%; /* Ajuste para 4 pasos */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-step .circle {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2em;
+    margin: 0 auto 15px;
+    border: 3px solid var(--color-dark); /* Borde de contraste */
+}
+
+/* ====================================
+   MEDIA QUERIES (ADAPTACIÓN MÓVIL)
+   ==================================== */
+@media (max-width: 900px) {
+    .proyectos-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        grid-auto-rows: 300px; /* Altura consistente para móvil */
+    }
+    .project-card.large {
+        grid-column: span 1; /* Ignorar el span en móvil */
+        grid-row: span 1;
+    }
+    .proceso-timeline {
+        flex-direction: column;
+        padding: 0;
+        margin-top: 20px;
+    }
+    .proceso-timeline::before {
+        height: 100%;
+        width: 2px;
+        left: 25px; /* Línea vertical en móvil */
+        top: 0;
+        transform: none;
+    }
+    .timeline-step {
+        width: 100%;
+        text-align: left;
+        padding-left: 60px;
+        margin-bottom: 30px;
+    }
+    .timeline-step .circle {
+        position: absolute;
+        left: 0;
+    }
+}
+
+/* ====================================
+   SECCIÓN DE SOBRE NOSOTROS (ADICIONALES)
+   ==================================== */
+
+.valores-empresa .valores-grid {
+    /* Mismo grid que antes */
+    gap: 20px;
+}
+
+.valores-empresa .valor-item {
+    padding: 25px;
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.valores-empresa .valor-item:hover {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    transform: translateY(-5px);
+}
+
+.valores-empresa .valor-item i {
+    color: var(--color-accent); /* Mantiene el color del ícono en dark mode */
+    transition: color 0.3s;
+}
+
+.valores-empresa .valor-item:hover i {
+    color: var(--color-dark); /* Invierte el color del ícono al hacer hover */
+}
+
+
+/* --- Liderazgo / Equipo --- */
+.liderazgo-section {
+    background-color: var(--color-light);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.liderazgo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.lider-card {
+    max-width: 280px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.lider-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.lider-card h4 {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.lider-card .position {
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.lider-card .fab {
+    font-size: 1.5em;
+    color: var(--color-dark);
+    transition: color 0.3s;
+}
+
+.lider-card .fab:hover {
+    color: var(--color-accent);
+}
+
+
+/* ====================================
+   SECCIÓN DE CONTACTO (ADICIONALES)
+   ==================================== */
+.form-subtitle {
+    color: var(--color-metal);
+    margin-bottom: 25px;
+}
+
+.form-col select {
+    appearance: none; /* Elimina estilos nativos en navegadores */
+    background: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%232c3e50%22%20d%3D%22M287%2069.9L146.2%20210.7%205.4%2069.9z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 10px center / 12px 12px;
+    /* Mismo estilo que los inputs */
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-metal);
+    border-radius: 4px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+/* Destacar el canal de WhatsApp en la información de contacto */
+.whatsapp-highlight {
+    background-color: #e6f7ef; /* Fondo verde claro */
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 5px solid #25d366; /* Borde verde de WhatsApp */
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.whatsapp-highlight i {
+    color: #25d366 !important;
+}
+
+.whatsapp-link {
+    font-weight: 700;
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.whatsapp-link:hover {
+    color: var(--color-accent);
+}
+
+.info-col .contact-detail {
+    align-items: flex-start; /* Alinea los íconos arriba */
+}
+
+.info-col .contact-detail h4 {
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .liderazgo-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    .lider-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+
+/* --- SECCIÓN 3: PREVIEW DE SERVICIOS HOME --- */
+.servicios-home-preview {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.servicios-home-preview h2 {
+    color: var(--color-light);
+}
+
+.servicios-home-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-preview-card {
+    background-color: #3b506b;
+    color: var(--color-light);
+    padding: 30px;
+    border-radius: 8px;
+    width: 30%;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.service-preview-card:hover {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    transform: translateY(-5px);
+}
+
+.service-preview-card i {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: var(--color-accent);
+}
+
+.service-preview-card:hover i {
+    color: var(--color-dark); /* Color de ícono inverso al hacer hover */
+}
+
+
+/* --- SECCIÓN 4: ESTADÍSTICAS Y CONFIANZA --- */
+.stats-trust-section {
+    padding: 60px 0;
+    background-color: var(--color-light);
+    text-align: center;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.stat-item h3 {
+    font-size: 3em;
+    color: var(--color-accent);
+    margin-bottom: 0;
+}
+
+.stat-item p {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--color-dark);
+}
+
+/* --- MEDIA QUERIES (Ajustes para móvil) --- */
+@media (max-width: 768px) {
+    .servicios-home-grid, .stats-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .service-preview-card {
+        width: 100%;
+    }
+}
+
+/* ====================================
+   Ajuste para el Logo (IMAGEN)
+   ==================================== */
+.logo {
+    /* Mantiene el espacio en la cuadrícula del header */
+    display: flex; 
+    align-items: center;
+}
+
+.logo img {
+    /* Define la altura máxima del logo para que encaje bien en la barra de navegación */
+    height: 40px; /* Puedes ajustar esta altura (ej: 35px, 50px) si es necesario */
+    width: auto;
+}
+
+/* Nota: La regla .logo { color: var(--color-primary); } ya no es necesaria, 
+   ya que el color viene de la propia imagen PNG. */
